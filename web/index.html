@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MITM Secure Communication Simulator</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-mark">MITM</span>
+      <div>
+        <h1>Secure Communication Simulator</h1>
+        <p>Bilgi Güvenliği Demo Paneli</p>
+      </div>
+    </div>
+
+    <nav class="scenario-list" aria-label="Senaryolar">
+      <button class="scenario active" data-mode="insecure">
+        <strong>1. Güvenliksiz İletişim</strong>
+        <span>MITM mesajı okur ve değiştirir.</span>
+      </button>
+      <button class="scenario" data-mode="hash">
+        <strong>2. Hash Koruması</strong>
+        <span>SHA-256 bütünlük ihlalini yakalar.</span>
+      </button>
+      <button class="scenario" data-mode="signature">
+        <strong>3. Dijital İmza</strong>
+        <span>RSA-PSS mesaj değişikliğini reddeder.</span>
+      </button>
+      <button class="scenario" data-mode="full">
+        <strong>4. AES Şifreleme</strong>
+        <span>Attacker plaintext yerine ciphertext görür.</span>
+      </button>
+    </nav>
+
+    <div class="side-note">
+      <strong>Akış</strong>
+      <span>Sender mesajı yazar, Attacker araya girer, Receiver sonucu doğrular.</span>
+    </div>
+  </aside>
+
+  <main class="workspace">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Aktif Senaryo</p>
+        <h2 id="activeScenarioTitle">1. Güvenliksiz İletişim</h2>
+      </div>
+      <div class="status-pill" id="securityPill">Korumasız</div>
+    </header>
+
+    <section class="flow-grid" aria-label="MITM iletişim akışı">
+      <section class="party sender">
+        <div class="party-head">
+          <span>Sender</span>
+          <strong>Ali</strong>
+        </div>
+        <label for="senderMessage">Ali'nin yazdığı mesaj</label>
+        <textarea id="senderMessage" spellcheck="false"></textarea>
+        <button id="sendToAttacker" type="button">1. Ali Mesajı Göndersin</button>
+      </section>
+
+      <section class="party attacker">
+        <div class="party-head">
+          <span>Attacker / MITM</span>
+          <strong>Ayşe</strong>
+        </div>
+        <label for="attackerView">Ayşe'nin gördüğü içerik</label>
+        <textarea id="attackerView" readonly spellcheck="false"></textarea>
+        <label for="attackerMessage">Ayşe'nin Receiver'a göndermek istediği içerik</label>
+        <textarea id="attackerMessage" spellcheck="false" autocomplete="off"></textarea>
+        <button id="forwardToReceiver" type="button" disabled>2. Ayşe Fatma'ya İletsin</button>
+      </section>
+
+      <section class="party receiver">
+        <div class="party-head">
+          <span>Receiver</span>
+          <strong>Fatma</strong>
+        </div>
+        <label for="receiverMessage">Fatma'nın gördüğü mesaj</label>
+        <textarea id="receiverMessage" readonly spellcheck="false"></textarea>
+        <div class="receiver-state" id="receiverState">Bekliyor</div>
+      </section>
+    </section>
+
+    <section class="result-strip" aria-label="Doğrulama sonuçları">
+      <div>
+        <span>SHA-256 Hash</span>
+        <strong id="hashStatus">-</strong>
+        <code id="hashValue">-</code>
+      </div>
+      <div>
+        <span>RSA Dijital İmza</span>
+        <strong id="signatureStatus">-</strong>
+        <code id="signatureValue">-</code>
+      </div>
+      <div>
+        <span>AES-GCM</span>
+        <strong id="aesStatus">-</strong>
+        <code id="aesValue">-</code>
+      </div>
+    </section>
+
+    <section class="log-panel">
+      <div class="log-head">
+        <strong>İletişim Günlüğü</strong>
+        <button id="clearLog" type="button">Temizle</button>
+      </div>
+      <pre id="eventLog"></pre>
+    </section>
+  </main>
+
+  <script src="app.js?v=3"></script>
+</body>
+</html>
